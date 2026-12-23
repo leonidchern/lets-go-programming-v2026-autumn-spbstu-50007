@@ -1,21 +1,21 @@
-package pipeline
+package conveyer
 
 import (
 	"context"
 	"sync"
 )
 
-func (p *Pipeline) Run(ctx context.Context) error {
-	p.mu.Lock()
+func (c *Conveyer) Run(ctx context.Context) error {
+	c.mu.Lock()
 
-	if p.running {
-		p.mu.Unlock()
+	if c.running {
+		c.mu.Unlock()
 
 		return errAlreadyRunning
 	}
 
-	p.running = true
-	p.mu.Unlock()
+	c.running = true
+	c.mu.Unlock()
 
 	runCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
@@ -24,7 +24,7 @@ func (p *Pipeline) Run(ctx context.Context) error {
 
 	var group sync.WaitGroup
 
-	for _, worker := range p.workers {
+	for _, worker := range c.workers {
 		group.Add(1)
 
 		go func(fn func(context.Context) error) {
@@ -42,15 +42,15 @@ func (p *Pipeline) Run(ctx context.Context) error {
 
 	<-runCtx.Done()
 
-	close(p.stopCh)
+	close(c.stopCh)
 
 	group.Wait()
 
-	p.sendMu.Lock()
-	for _, ch := range p.channels {
-		close(ch)
+	c.sendMu.Lock()
+	for _, channel := range c.channels {
+		close(channel)
 	}
-	p.sendMu.Unlock()
+	c.sendMu.Unlock()
 
 	select {
 	case err := <-failures:

@@ -79,10 +79,10 @@ func Multiplexer(ctx context.Context, inputs []chan string, output chan string) 
 
 		group.Add(1)
 
-		go func(ch chan string) {
+		go func(channel chan string) {
 			defer group.Done()
 
-			_ = merge(ctx, ch, output)
+			_ = merge(ctx, channel, output)
 		}(input)
 	}
 

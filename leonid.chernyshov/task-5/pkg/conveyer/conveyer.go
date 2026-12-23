@@ -12,7 +12,7 @@ const emptyValue = "undefined"
 var (
 	errAlreadyRunning = errors.New("conveyer already running")
 	errStopped        = errors.New("conveyer stopped")
-	errChannelMissing = errors.New("channel not found")
+	errChannelMissing = errors.New("chan not found")
 )
 
 type Conveyer struct {

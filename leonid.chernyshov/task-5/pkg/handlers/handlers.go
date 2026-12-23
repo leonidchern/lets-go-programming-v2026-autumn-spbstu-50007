@@ -15,7 +15,7 @@ var (
 	errNoOutputs      = errors.New("separator requires at least one output")
 )
 
-func PrefixDecorator(ctx context.Context, input, output chan string) error {
+func PrefixDecoratorFunc(ctx context.Context, input, output chan string) error {
 	for ctx.Err() == nil {
 		select {
 		case <-ctx.Done():
@@ -42,7 +42,7 @@ func PrefixDecorator(ctx context.Context, input, output chan string) error {
 	return nil
 }
 
-func Separator(ctx context.Context, input chan string, outputs []chan string) error {
+func SeparatorFunc(ctx context.Context, input chan string, outputs []chan string) error {
 	if len(outputs) == 0 {
 		return errNoOutputs
 	}
@@ -69,7 +69,7 @@ func Separator(ctx context.Context, input chan string, outputs []chan string) er
 	return nil
 }
 
-func Multiplexer(ctx context.Context, inputs []chan string, output chan string) error {
+func MultiplexerFunc(ctx context.Context, inputs []chan string, output chan string) error {
 	var group sync.WaitGroup
 
 	for _, input := range inputs {

@@ -92,10 +92,10 @@ func parseXML(path string) valCurs {
 	return data
 }
 
-func toResult(v valute) resultValute {
+func toResult(val valute) resultValute {
 	numCode := 0
 
-	rawNum := strings.TrimSpace(v.NumCode)
+	rawNum := strings.TrimSpace(val.NumCode)
 	if rawNum != "" {
 		parsed, err := strconv.Atoi(rawNum)
 		if err != nil {
@@ -105,7 +105,7 @@ func toResult(v valute) resultValute {
 		numCode = parsed
 	}
 
-	valueStr := strings.ReplaceAll(strings.TrimSpace(v.Value), ",", ".")
+	valueStr := strings.ReplaceAll(strings.TrimSpace(val.Value), ",", ".")
 
 	value, err := strconv.ParseFloat(valueStr, floatBitSize)
 	if err != nil {
@@ -114,7 +114,7 @@ func toResult(v valute) resultValute {
 
 	return resultValute{
 		NumCode:  numCode,
-		CharCode: strings.TrimSpace(v.CharCode),
+		CharCode: strings.TrimSpace(val.CharCode),
 		Value:    value,
 	}
 }
@@ -122,8 +122,8 @@ func toResult(v valute) resultValute {
 func process(valutes []valute) []resultValute {
 	result := make([]resultValute, 0, len(valutes))
 
-	for _, v := range valutes {
-		result = append(result, toResult(v))
+	for _, val := range valutes {
+		result = append(result, toResult(val))
 	}
 
 	sort.SliceStable(result, func(i, j int) bool {
